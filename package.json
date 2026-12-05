@@ -1,0 +1,44 @@
+{
+  "name": "openchamber-abacus-usage",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Abacus.AI monthly credits in OpenChamber's Usage page.",
+  "type": "module",
+  "keywords": [
+    "openchamber",
+    "extension",
+    "abacus",
+    "abacusai",
+    "usage",
+    "credits"
+  ],
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.6.0"
+    },
+    "contributes": {
+      "panel": {
+        "id": "abacus-usage",
+        "name": "Abacus.AI",
+        "icon": "assets/icon.svg"
+      },
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "provides": [
+          "quota"
+        ]
+      },
+      "quota": {
+        "providers": [
+          "abacus"
+        ]
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs"
+  }
+}
